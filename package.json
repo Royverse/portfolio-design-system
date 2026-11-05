@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "tokens:check": "node --experimental-strip-types --no-warnings scripts/check-token-drift.mjs",
+    "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "build-storybook": "storybook build -o dist --disable-telemetry"
   },

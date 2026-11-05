@@ -1,0 +1,226 @@
+/* Theme picker. Rules copied from portfolio-v1 src/Assets/Menu.css, scoped under .hub-scope. */
+
+.hub-scope .theme-picker-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hub-scope .theme-picker-trigger {
+  appearance: none;
+  background: var(--bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 8px 18px 8px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  z-index: 10;
+}
+
+.hub-scope .theme-bar {
+  width: 3px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.hub-scope .theme-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.hub-scope .theme-picker-trigger:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transform: translateY(-1px);
+}
+
+.hub-scope .theme-picker-trigger.open {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.hub-scope .theme-chevron {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--ink-muted);
+  border-bottom: 1.5px solid var(--ink-muted);
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+  margin-left: 2px;
+  margin-top: -3px;
+}
+
+.hub-scope .theme-picker-trigger.open .theme-chevron {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+.hub-scope .theme-dropdown {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  width: 240px;
+  background: var(--bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.hub-scope .dropdown-header {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  padding: 12px 12px 8px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hub-scope .info-icon-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  color: var(--accent);
+}
+
+.hub-scope .theme-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hub-scope .theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.hub-scope .theme-option.active:hover {
+  background: var(--rule);
+}
+
+.hub-scope .theme-option.selected {
+  background: rgba(29, 158, 117, 0.08);
+}
+
+.hub-scope .theme-option.pending {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.hub-scope .option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hub-scope .option-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.hub-scope .option-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--ink-muted);
+}
+
+.hub-scope .pending-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  background: var(--rule);
+  color: var(--ink-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.1em;
+}
+
+.hub-scope .selected-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.hub-scope .dropdown-footer {
+  margin-top: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--rule);
+  background: rgba(0,0,0,0.02);
+}
+
+.ds-stage[data-mode="dark"] .hub-scope .dropdown-footer {
+  background: rgba(255,255,255,0.03);
+}
+
+.hub-scope .sync-info {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.hub-scope .sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--accent);
+}
+
+.hub-scope .sync-info p {
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.hub-scope .theme-dropdown {
+  bottom: auto;
+  top: calc(100% + 12px);
+  left: 0;
+  right: auto;
+}
+
+/* Same ring as the source (Menu.css, shared focus-visible rule). */
+.hub-scope .theme-picker-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

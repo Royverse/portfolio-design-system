@@ -1,0 +1,78 @@
+/* The "New" tag: a quiet glass label with a hairline frame, a barely-there fill, 3px corners
+   and a slow-breathing dot. Two surfaces share one shape.
+   .nav-new   sits on the menu (slate-navy on light, silver on dark; colours come from the
+              --chip-* tokens in hub-scope.css)
+   .thumb-new sits on card artwork, so it is always silver on a deep navy tint.
+   Rules copied from portfolio-v1 src/Assets/Menu.css and src/Assets/ChromaGrid.css. */
+
+.hub-scope .nav-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chip-ink);
+  background: var(--chip-fill);
+  border: 1px solid var(--chip-line);
+  padding: 4px 8px 4px 7px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.hub-scope .nav-new::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.thumb-new {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #dde4ef;
+  background: rgba(10, 18, 36, 0.55);
+  border: 1px solid rgba(211, 219, 232, 0.36);
+  padding: 4px 8px 4px 7px;
+  border-radius: 3px;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.thumb-new::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Design-system additions: show the media tag on its own, and at the roomier featured size. */
+.thumb-new--inline { position: static; }
+.thumb-new--md { font-size: 10px; padding: 5px 10px 5px 9px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub-scope .nav-new::before,
+  .thumb-new::before { animation: new-tag-breathe 2.8s ease-in-out infinite; }
+}
+@keyframes new-tag-breathe {
+  0%, 100% { opacity: 0.35; }
+  50%       { opacity: 1; }
+}

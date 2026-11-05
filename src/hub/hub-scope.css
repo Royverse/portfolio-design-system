@@ -1,0 +1,45 @@
+/* The portfolio's own tokens, scoped so hub components look the same whichever app is
+   chosen in the toolbar. Values are copied from portfolio-v1 src/Assets/Menu.css:
+   :root is the light theme (Autumn), body.theme-winter is the dark theme (Winter).
+   The Mode toolbar flips them through the stage's data-mode attribute. */
+.hub-scope {
+  --bg: #f3f6f4;
+  --ink: #141f1a;
+  --ink-muted: #4f7064;
+  --ink-faint: #b0c8bc;
+  --accent: #1d9e75;
+  --border: #c8dcd2;
+  --rule: #dde8e2;
+
+  /* New tag colours: slate-navy glass on the light menu. */
+  --chip-ink: #2a3b57;
+  --chip-fill: rgba(42, 59, 87, 0.07);
+  --chip-line: rgba(42, 59, 87, 0.32);
+
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+}
+
+.ds-stage[data-mode="dark"] .hub-scope {
+  --bg: #0a0f1e;
+  --ink: rgba(255, 255, 255, 0.95);
+  --ink-muted: rgba(255, 255, 255, 0.6);
+  --ink-faint: rgba(255, 255, 255, 0.2);
+  --border: rgba(255, 255, 255, 0.25);
+  --rule: rgba(255, 255, 255, 0.1);
+
+  /* ...and silver glass on the dark one. */
+  --chip-ink: #d3dbe8;
+  --chip-fill: rgba(211, 219, 232, 0.1);
+  --chip-line: rgba(211, 219, 232, 0.34);
+}
+
+/* A surface to sit components on, so each shows against the real hub background. */
+.hub-scope--panel {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+}
+
+.hub-scope *, .hub-scope *::before, .hub-scope *::after { box-sizing: border-box; }
