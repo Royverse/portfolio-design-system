@@ -60,7 +60,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://air-canvas-ai.netlify.app/',
+    liveUrl: 'https://roymootsana.art/air-canvas/',
     description: 'Touchless air-drawing in mid-air via MediaPipe webcam tracking with Kalman signal smoothing.',
   },
   'not-financial-advice': {
@@ -102,7 +102,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Epilogue', sans-serif",
     displayFont: "'Epilogue', sans-serif",
     surfaceStyle: 'glass',
-    liveUrl: 'https://mood-align.netlify.app/',
+    liveUrl: 'https://roymootsana.art/mood-support/',
     description: 'Affective interface shifting tone, color, and breathing pace to meet user mood.',
   },
   'AR-PORTAL': {
@@ -123,7 +123,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://ar-portal-demo.netlify.app/',
+    liveUrl: 'https://roymootsana.art/ar-portal/',
     description: 'Browser WebAR portal stepping through printed markers into 360° virtual spaces.',
   },
   'os-by-midnight': {
@@ -144,7 +144,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'retro-os',
-    liveUrl: 'https://midnight-os-demo.netlify.app/',
+    liveUrl: 'https://roymootsana.art/midnight-os/',
     description: 'Desktop OS emulation in the browser with draggable windows, persistent notes, and retro taskbar.',
   },
   'luminary': {
@@ -165,7 +165,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://luminary-flight.netlify.app/',
+    liveUrl: 'https://roymootsana.art/luminary/',
     description: 'Physics-driven superhero flight engine with Verlet simulated cape and live wind audio.',
   },
   'wand-wave': {
@@ -186,7 +186,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://wand-wave.netlify.app/',
+    liveUrl: 'https://roymootsana.art/wonderwave/',
     description: 'Gesture-controlled telekinesis and particle spellcasting via webcam hand tracking.',
   },
   'echo': {
@@ -207,7 +207,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://echo-voice-sandbox.netlify.app/',
+    liveUrl: 'https://roymootsana.art/echo/',
     description: 'Voice-directed 3D robot sandbox with natural language instruction routing via Gemini.',
   },
   'ideation-canvas': {
@@ -228,7 +228,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'JetBrains Mono', monospace",
     displayFont: "'Plus Jakarta Sans', sans-serif",
     surfaceStyle: 'cyber',
-    liveUrl: 'https://milkyway-ai-galaxy.netlify.app/',
+    liveUrl: 'https://roymootsana.art/milkyway/',
     description: 'Star-map constellation visualizer mapping NVIDIA NIM models in an interactive galaxy.',
   },
   'cold-wake': {
@@ -249,7 +249,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'JetBrains Mono', monospace",
     displayFont: "'JetBrains Mono', monospace",
     surfaceStyle: 'terminal',
-    liveUrl: 'https://cold-wake-game-1.netlify.app/',
+    liveUrl: 'https://roymootsana.art/cold-wake/',
     description: 'Zero-asset procedural underwater survival game with GLSL shaders and algorithmic audio.',
   },
   'piano': {
@@ -270,7 +270,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'Plus Jakarta Sans', sans-serif",
     displayFont: "'Cinzel', serif",
     surfaceStyle: 'glass',
-    liveUrl: 'https://royverse.github.io/piano/',
+    liveUrl: 'https://roymootsana.art/overtone/',
     description: 'Interactive acoustic piano with harmonic string resonance and hand-conducted orchestra.',
   },
   'roys-theremin': {
@@ -312,7 +312,7 @@ export const ECOSYSTEM_PROJECTS: Record<string, ProjectToken> = {
     fontFamily: "'JetBrains Mono', monospace",
     displayFont: "'Cinzel', serif",
     surfaceStyle: 'neumorphic',
-    liveUrl: 'https://roymootsana.art/',
+    liveUrl: 'https://roymootsana.art/atelier/',
     description: 'Commercial 14-bit MPE/WebMIDI studio bridge with 5 rare instruments and WAV stem recorder.',
   },
 };

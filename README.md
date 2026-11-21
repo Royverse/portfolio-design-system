@@ -2,7 +2,7 @@
 
 A Storybook that documents how the portfolio and its experiments actually look and behave. Everything in the **Foundations** and **Hub** sections is read or copied from the real code, with the source named. React 18, TypeScript, Vite and Storybook 8.
 
-Live: https://roy-portfolio-design-system.netlify.app/
+Live: https://roymootsana.art/design-system/
 
 ## Run it
 
@@ -53,11 +53,11 @@ The favicon frame colour in the registry is brand chrome and often differs from 
 
 ## Deploy
 
-The site is a Netlify site that is not linked to Git. From the portfolio hub:
+The Storybook is hosted natively under the apex domain at `/design-system/` and ships through `portfolio-v1`. From the portfolio hub:
 
 ```bash
-node orchestrate.mjs build  --only portfolio-design-system
-node orchestrate.mjs deploy --only portfolio-design-system
+node orchestrate.mjs build  --only portfolio-design-system,portfolio-v1
+node orchestrate.mjs deploy --only portfolio-v1
 ```
 
 ## Status

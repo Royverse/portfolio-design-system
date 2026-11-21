@@ -44,7 +44,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Vision',
     desc: 'An experiment in touchless creativity. Draw in mid-air through your webcam, with signal smoothing that turns a jittery sensor into a steady brush.',
     pills: ['MediaPipe Hands', 'Canvas 2D', 'Kalman Filter', 'Vite'],
-    url: 'https://air-canvas-ai.netlify.app/',
+    url: 'https://roymootsana.art/air-canvas/',
     sourceUrl: 'https://github.com/Royverse/air-canvas',
     accent: '#7F77DD', draw: artAirCanvas
   },
@@ -61,7 +61,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Wellness',
     desc: 'Software is usually indifferent to how you feel. Here, the interface shifts its colour, pace and tone to meet your mood, paired with a quiet note from Gemini. An experiment, not a substitute for professional support.',
     pills: ['React', 'Gemini', 'Framer Motion', 'Serverless Functions'],
-    url: 'https://mood-align.netlify.app/',
+    url: 'https://roymootsana.art/mood-support/',
     accent: '#E11D48', draw: artMood,
     note: 'Runs on a free API tier, so replies can pause when it\'s busy.'
   },
@@ -70,8 +70,8 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AR · 3D',
     desc: 'WebAR without the app-store friction. Point your phone at a printed marker and step through a doorway into a 360° space, right in the mobile browser.',
     pills: ['A-Frame', 'AR.js', 'Three.js', 'WebGL'],
-    url: 'https://github.com/Royverse/AR-PORTAL',
-    urlLabel: 'View code ↗',
+    url: 'https://roymootsana.art/ar-portal/',
+    sourceUrl: 'https://github.com/Royverse/AR-PORTAL',
     accent: '#06B6D4', draw: artAR
   },
   {
@@ -79,7 +79,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'Interface',
     desc: 'A tribute to desktop interfaces: a browser-based OS with draggable windows, a file browser, persistent notes and a working browser.',
     pills: ['Next.js 16', 'React 19', 'LocalStorage'],
-    url: 'https://midnight-os-demo.netlify.app/',
+    url: 'https://roymootsana.art/midnight-os/',
     accent: '#94A3B8', draw: artOS
   },
   {
@@ -87,7 +87,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'Game · 3D',
     desc: 'I wanted flight in the browser to feel earned, not animated. Every bank, dive, cape ripple and rush of wind is simulated and synthesised live.',
     pills: ['Three.js', 'WebGL', 'Verlet Physics', 'Web Audio API'],
-    url: 'https://luminary-flight.netlify.app/',
+    url: 'https://roymootsana.art/luminary/',
     sourceUrl: 'https://github.com/Royverse/luminary',
     accent: '#0D9488', draw: artLuminary
   },
@@ -96,7 +96,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Vision',
     desc: 'Telekinesis in the browser. Use your hand on webcam to lift, pull and throw objects in 3D, with physics that give every gesture weight.',
     pills: ['MediaPipe Tasks', 'Three.js', 'TypeScript', 'Vite'],
-    url: 'https://wand-wave.netlify.app/',
+    url: 'https://roymootsana.art/wonderwave/',
     sourceUrl: 'https://github.com/Royverse/wand-wave',
     accent: '#2DD4BF', draw: drawWonderwave
   },
@@ -105,7 +105,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Voice',
     desc: 'A study in natural-language control. Speak to a 3D robot in plain English and watch it plan and act out your instructions, handling quick commands locally and nuanced ones through Gemini.',
     pills: ['Three.js', 'Web Speech API', 'Gemini 2.5 Flash', 'Web Audio API'],
-    url: 'https://echo-voice-sandbox.netlify.app/',
+    url: 'https://roymootsana.art/echo/',
     sourceUrl: 'https://github.com/Royverse/echo',
     accent: '#A855F7', draw: artEcho
   },
@@ -114,7 +114,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Dev Tools',
     desc: 'Choosing an AI model shouldn’t feel like reading a spreadsheet. I mapped NVIDIA NIM’s models as an interactive galaxy where you can test them side by side. Independent project, not affiliated with NVIDIA.',
     pills: ['React 18', 'Vite', 'NVIDIA NIM', 'SSE Streaming', 'Canvas 2D'],
-    url: 'https://milkyway-ai-galaxy.netlify.app/',
+    url: 'https://roymootsana.art/milkyway/',
     accent: '#3B82F6', draw: artMilkyway
   },
   {
@@ -122,7 +122,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'Game · WebGL2',
     desc: 'A constraint challenge: build a tense underwater survival game with zero image, model or audio files. Every frame of cracking ice and every muffled sound is generated in code.',
     pills: ['WebGL2', 'GLSL Shaders', 'Web Audio API'],
-    url: 'https://cold-wake-game-1.netlify.app/',
+    url: 'https://roymootsana.art/cold-wake/',
     sourceUrl: 'https://github.com/Royverse/cold-wake',
     accent: '#38BDF8', draw: artColdWake
   },
@@ -131,7 +131,7 @@ export const HUB_PROJECTS: HubProject[] = [
     tag: 'AI · Music',
     desc: 'As a pianist, I wanted to see the theory inside the music. Play the keys to watch strings resonate and chords name themselves, or step back and conduct a synthesised orchestra by hand.',
     pills: ['Web Audio API', 'Web Workers', 'MediaPipe Tasks', 'Web MIDI', 'Vanilla JS'],
-    url: 'https://royverse.github.io/piano/',
+    url: 'https://roymootsana.art/overtone/',
     sourceUrl: 'https://github.com/Royverse/piano',
     accent: '#F59E0B', draw: artOvertone
   },

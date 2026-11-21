@@ -119,7 +119,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'air-canvas',
     name: 'Air Canvas AI',
     category: 'AI · Vision',
-    liveUrl: 'https://air-canvas-ai.netlify.app/',
+    liveUrl: 'https://roymootsana.art/air-canvas/',
     frame: '#7F77DD',
     defaultMode: 'light',
     modes: {
@@ -194,7 +194,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'moodSupport',
     name: 'Mood Support',
     category: 'AI · Wellness',
-    liveUrl: 'https://mood-align.netlify.app/',
+    liveUrl: 'https://roymootsana.art/mood-support/',
     frame: '#E11D48',
     defaultMode: 'light',
     modes: {
@@ -225,7 +225,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'AR-PORTAL',
     name: 'AR Portal',
     category: 'AR · 3D',
-    liveUrl: 'https://ar-portal-demo.netlify.app/',
+    liveUrl: 'https://roymootsana.art/ar-portal/',
     frame: '#06B6D4',
     defaultMode: 'dark',
     modes: {
@@ -260,7 +260,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'os-by-midnight',
     name: 'Midnight OS',
     category: 'Interface',
-    liveUrl: 'https://midnight-os-demo.netlify.app/',
+    liveUrl: 'https://roymootsana.art/midnight-os/',
     frame: '#94A3B8',
     defaultMode: 'dark',
     modes: {
@@ -295,7 +295,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'luminary',
     name: 'LUMINARY',
     category: 'Game · 3D',
-    liveUrl: 'https://luminary-flight.netlify.app/',
+    liveUrl: 'https://roymootsana.art/luminary/',
     frame: '#0D9488',
     defaultMode: 'dark',
     modes: {
@@ -330,7 +330,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'wand-wave',
     name: 'Wonderwave',
     category: 'AI · Vision',
-    liveUrl: 'https://wand-wave.netlify.app/',
+    liveUrl: 'https://roymootsana.art/wonderwave/',
     frame: '#2DD4BF',
     defaultMode: 'dark',
     modes: {
@@ -363,7 +363,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'echo',
     name: 'ECHO',
     category: 'AI · Voice',
-    liveUrl: 'https://echo-voice-sandbox.netlify.app/',
+    liveUrl: 'https://roymootsana.art/echo/',
     frame: '#A855F7',
     defaultMode: 'dark',
     modes: {
@@ -398,7 +398,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'ideation-canvas',
     name: 'milkyway.ai',
     category: 'AI · Dev Tools',
-    liveUrl: 'https://milkyway-ai-galaxy.netlify.app/',
+    liveUrl: 'https://roymootsana.art/milkyway/',
     frame: '#3B82F6',
     defaultMode: 'dark',
     modes: {
@@ -433,7 +433,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'cold-wake',
     name: 'Cold Wake',
     category: 'Game · WebGL2',
-    liveUrl: 'https://cold-wake-game-1.netlify.app/',
+    liveUrl: 'https://roymootsana.art/cold-wake/',
     frame: '#38BDF8',
     defaultMode: 'dark',
     modes: {
@@ -464,7 +464,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     id: 'piano',
     name: 'Overtone',
     category: 'AI · Music',
-    liveUrl: 'https://royverse.github.io/piano/',
+    liveUrl: 'https://roymootsana.art/overtone/',
     frame: '#F59E0B',
     defaultMode: 'dark',
     modes: {
