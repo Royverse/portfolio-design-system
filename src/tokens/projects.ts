@@ -501,7 +501,7 @@ export const PROJECTS: Record<string, ProjectTheme> = {
     name: "Roy's Atelier Studio",
     category: 'Commercial · Pro Audio',
     liveUrl: 'https://roymootsana.art/atelier/',
-    frame: '#D97706',
+    frame: '#EA580C',
     defaultMode: 'light',
     modes: {
       light: { bg: '#f4f1ea', surface: '#fbf9f5', text: '#222222', muted: '#58554e', accent: '#ea580c' },
