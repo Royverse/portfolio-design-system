@@ -1,0 +1,91 @@
+/* Primary navigation rail. Rules copied from portfolio-v1 src/Assets/Menu.css and scoped
+   under .hub-scope; body.theme-winter is the stage's dark mode. */
+
+.hub-scope .sys-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.hub-scope .name {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.hub-scope .title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ink-muted);
+  margin-bottom: 48px;
+}
+
+.hub-scope .divider {
+  width: 200px;
+  height: 0.5px;
+  background: var(--border);
+  margin-bottom: 40px;
+}
+
+.hub-scope .main-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hub-scope .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+  text-align: left;
+  position: relative;
+  transition: all 0.18s ease;
+}
+
+.hub-scope .nav-bar {
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--ink-faint);
+  flex-shrink: 0;
+  transition: background 0.18s, height 0.18s;
+}
+
+.hub-scope .nav-item.active .nav-bar {
+  background: var(--accent);
+  height: 28px;
+}
+
+.hub-scope .nav-label {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  transition: color 0.18s, font-weight 0.18s;
+  font-family: 'Syne', sans-serif;
+}
+
+.hub-scope .nav-item.active .nav-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hub-scope .nav-item:hover .nav-label,
+.hub-scope .nav-item:focus-visible .nav-label {
+  color: var(--ink);
+}
+
+.hub-scope .nav-item:hover .nav-bar,
+.hub-scope .nav-item:focus-visible .nav-bar {
+  background: var(--accent); opacity: 0.5;
+}

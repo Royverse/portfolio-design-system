@@ -1,0 +1,19 @@
+/* Technology tag used in the project modal. Copied from portfolio-v1 src/Assets/WorkShowcase.css. */
+
+.hub-scope .modal-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hub-scope .m-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+}

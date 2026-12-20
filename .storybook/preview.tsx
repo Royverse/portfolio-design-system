@@ -1,10 +1,30 @@
 import type { Preview } from '@storybook/react';
-import '../src/styles/tokens.css';
-import { ECOSYSTEM_PROJECTS, DEFAULT_PROJECT_ID } from '../src/tokens/projects';
 import React, { useEffect } from 'react';
+import '../src/styles/tokens.css';
+import '../src/styles/stage.css';
+import { PROJECT_LIST, DEFAULT_PROJECT_ID, getProject, getRoles, SYS_UI } from '../src/tokens/projects';
+import type { Mode } from '../src/tokens/projects';
+import { STORYBOOK_VIEWPORTS } from '../src/tokens/breakpoints';
+import { contrast } from '../src/tokens/contrast';
+
+type InputMode = 'mouse' | 'touch' | 'keyboard' | 'gamepad';
+
+/** Resolve "auto" the way the real apps do: no hover means touch. */
+function detectInput(): InputMode {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'mouse';
+  return window.matchMedia('(hover: none)').matches ? 'touch' : 'mouse';
+}
+
+function rgba(hex: string, alpha: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
 
 const preview: Preview = {
   parameters: {
+    layout: 'centered',
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
@@ -12,14 +32,9 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    backgrounds: {
-      default: 'dark',
-      values: [
-        { name: 'dark', value: '#0A0A0A' },
-        { name: 'deep', value: '#050508' },
-        { name: 'surface', value: '#141414' },
-      ],
-    },
+    // The stage paints each app's own background, so the built-in swatches are off.
+    backgrounds: { disable: true },
+    viewport: { viewports: STORYBOOK_VIEWPORTS },
     a11y: {
       config: {
         rules: [
@@ -28,82 +43,120 @@ const preview: Preview = {
         ],
       },
     },
+    options: {
+      storySort: {
+        order: [
+          'Welcome',
+          'Foundations', ['Colour', 'Typography', 'Iconography', 'Radius & Elevation', 'Layout & Breakpoints', 'Input & Controls'],
+          'Hub',
+          'Concepts',
+        ],
+      },
+    },
   },
+
+  initialGlobals: {
+    projectTheme: DEFAULT_PROJECT_ID,
+    colorMode: 'default',
+    inputMode: 'auto',
+  },
+
   globalTypes: {
     projectTheme: {
-      name: 'Project Theme',
-      description: 'Switch between the 14 Roy Mootsana ecosystem projects',
-      defaultValue: DEFAULT_PROJECT_ID,
+      name: 'App',
+      description: "Which app's real tokens the stage uses",
       toolbar: {
         icon: 'paintbrush',
-        items: Object.values(ECOSYSTEM_PROJECTS).map((p) => ({
-          value: p.id,
-          title: p.name,
-          right: p.category,
-        })),
+        items: PROJECT_LIST.map(p => ({ value: p.id, title: p.name, right: p.category })),
+        dynamicTitle: true,
+      },
+    },
+    colorMode: {
+      name: 'Mode',
+      description: "Light or dark, where the app ships both. Apps with one mode ignore this.",
+      toolbar: {
+        icon: 'circlehollow',
+        items: [
+          { value: 'default', title: "App's default" },
+          { value: 'light', title: 'Light', icon: 'sun' },
+          { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    inputMode: {
+      name: 'Input',
+      description: 'How the person is pointing. Components change hover, spotlight and focus behaviour to match.',
+      toolbar: {
+        icon: 'cursor',
+        items: [
+          { value: 'auto', title: 'This device', right: 'detected' },
+          { value: 'mouse', title: 'Mouse', right: 'hover' },
+          { value: 'touch', title: 'Touch', right: 'no hover' },
+          { value: 'keyboard', title: 'Keyboard', right: 'focus only' },
+          { value: 'gamepad', title: 'Gamepad', right: 'focus only' },
+        ],
         dynamicTitle: true,
       },
     },
   },
+
   decorators: [
     (Story, context) => {
-      const activeId = context.globals.projectTheme || DEFAULT_PROJECT_ID;
-      const project = ECOSYSTEM_PROJECTS[activeId] || ECOSYSTEM_PROJECTS[DEFAULT_PROJECT_ID];
+      const project = getProject(context.globals.projectTheme);
+      const requested = context.globals.colorMode as Mode | 'default';
+      const roles = getRoles(project, requested === 'default' ? undefined : requested);
+      const input: InputMode = context.globals.inputMode === 'auto'
+        ? detectInput()
+        : (context.globals.inputMode as InputMode);
+      const fellBack = requested !== 'default' && requested !== roles.mode;
+      const inCanvas = context.viewMode === 'story';
 
+      // Paint the page behind a centred story the same colour as the stage.
       useEffect(() => {
-        const root = document.documentElement;
-        root.style.setProperty('--project-theme-color', project.themeColor);
-        root.style.setProperty('--project-accent-color', project.accentColor);
-        root.style.setProperty('--project-bg-color', project.bgColor);
-        root.style.setProperty('--project-surface-bg', project.surfaceBg);
-        root.style.setProperty('--project-text-color', project.textColor);
-        root.style.setProperty('--project-muted-color', project.mutedColor);
-        root.style.setProperty('--project-border-color', project.borderColor);
-        root.style.setProperty('--project-glow-color', project.glowColor);
-        root.style.setProperty('--project-font', project.fontFamily);
-        root.style.setProperty('--project-display-font', project.displayFont);
-      }, [project]);
+        if (!inCanvas) return undefined;
+        const prev = document.body.style.background;
+        document.body.style.background = roles.bg;
+        return () => { document.body.style.background = prev; };
+      }, [inCanvas, roles.bg]);
+
+      // An app's own secondary colour is kept when it reads well on its background. Some do not
+      // (Wonderwave's teal is 2.2:1 on its teal), so the stage then falls back to the main text colour at 85%.
+      const mutedRatio = roles.muted ? contrast(roles.muted, roles.bg) : null;
+      const mutedText = roles.muted && (mutedRatio === null || mutedRatio >= 4.5)
+        ? roles.muted
+        : `color-mix(in srgb, ${roles.text} 85%, transparent)`;
+
+      const style = {
+        '--project-theme-color': project.frame,
+        '--project-accent-color': roles.accent,
+        '--project-bg-color': roles.bg,
+        '--project-surface-bg': roles.surface ?? roles.bg,
+        '--project-text-color': roles.text,
+        '--project-muted-color': mutedText,
+        '--project-border-color': roles.border ?? `color-mix(in srgb, ${roles.text} 18%, transparent)`,
+        '--project-glow-color': rgba(roles.accent, 0.35),
+        '--project-font': project.fonts.body || SYS_UI,
+        '--project-display-font': project.fonts.display,
+        '--project-mono-font': project.fonts.mono ?? 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+        backgroundColor: roles.bg,
+        color: roles.text,
+        fontFamily: project.fonts.body,
+      } as React.CSSProperties;
 
       return (
         <div
-          data-project-id={project.id}
-          data-surface-style={project.surfaceStyle}
-          style={{
-            padding: '24px',
-            minHeight: '100vh',
-            boxSizing: 'border-box',
-            backgroundColor: project.bgColor,
-            color: project.textColor,
-            fontFamily: project.fontFamily,
-          }}
+          className="ds-stage"
+          data-project={project.id}
+          data-mode={roles.mode}
+          data-input={input}
+          style={style}
         >
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '4px 10px',
-              borderRadius: '9999px',
-              fontSize: '11px',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              backgroundColor: project.tagBg,
-              color: project.tagColor,
-              border: `1px solid ${project.themeColor}33`,
-              marginBottom: '20px',
-            }}
-          >
-            <span
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                backgroundColor: project.themeColor,
-              }}
-            />
-            {project.name} · {project.category}
-          </div>
+          {inCanvas && (
+            <span className="ds-stage__caption">
+              {project.name} · {roles.mode}{fellBack ? ' (only mode)' : ''} · {input}
+            </span>
+          )}
           <Story />
         </div>
       );

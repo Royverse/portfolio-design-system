@@ -1,0 +1,19 @@
+<title>Ecosystem Design System · Roy Mootsana</title>
+<script>
+  // Storybook titles the tab "@storybook/core - Storybook", then "<story> ⋅ Storybook".
+  // Name the design system instead.
+  (function () {
+    var name = 'Ecosystem Design System · Roy Mootsana';
+    function fix() {
+      var t = document.title;
+      if (/@storybook\/core|^Storybook$/.test(t)) document.title = name;
+      else if (/ ⋅ Storybook$/.test(t)) document.title = t.replace(/ ⋅ Storybook$/, ' ⋅ ' + name);
+    }
+    fix();
+    new MutationObserver(fix).observe(document.head, { childList: true, subtree: true, characterData: true });
+  })();
+</script>
+    <link rel="icon" href="./favicon.ico" sizes="48x48">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <script src="./sig-favicon.js?v=28de3e4442" data-sig-motif="tokens" data-sig-accent="#A3E635" defer></script>

@@ -3,3 +3,6 @@ dist
 .env
 .netlify
 *.local
+
+# Claude Code configuration
+.claude/

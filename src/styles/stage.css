@@ -1,0 +1,28 @@
+/* The stage every story sits on. Its custom properties are set by the global
+   decorator in .storybook/preview.tsx from the real app tokens. */
+.ds-stage {
+  position: relative;
+  box-sizing: border-box;
+  padding: 24px;
+  min-width: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* A quiet label so it is always clear which tokens, mode and input are active. */
+.ds-stage__caption {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font: 500 9px/1 var(--project-mono-font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--project-text-color);
+  pointer-events: none;
+}
+
+/* Stories that need the whole canvas (grids, full pages) opt in. */
+.ds-stage--wide { width: 100%; }
+
+/* In the Docs tab each story sits in a block, not the whole page. */
+.docs-story .ds-stage { padding: 20px; border-radius: 12px; }

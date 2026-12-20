@@ -1,0 +1,69 @@
+/* Shared layout for the Foundations pages. Colours come from the stage's --project-* tokens. */
+.fd {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-family: var(--project-font);
+  color: var(--project-text-color);
+  line-height: 1.5;
+}
+.fd *, .fd *::before, .fd *::after { box-sizing: border-box; }
+.fd h1 { font: 600 30px/1.15 var(--project-display-font); margin: 0 0 8px; letter-spacing: -0.01em; }
+.fd h2 { font: 600 16px/1.3 var(--project-display-font); margin: 40px 0 6px; }
+.fd h3 { font: 600 13px/1.3 var(--project-font); margin: 0 0 6px; }
+.fd .lede { color: var(--project-muted-color); max-width: 70ch; margin: 0 0 8px; font-size: 15px; }
+.fd .note { color: var(--project-muted-color); font-size: 13px; max-width: 78ch; margin: 0 0 14px; }
+.fd .mono { font-family: var(--project-mono-font); }
+.fd code { color: var(--project-text-color); font-family: var(--project-mono-font); font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--project-text-color) 8%, transparent); }
+
+.fd .panel {
+  border: 1px solid var(--project-border-color);
+  background: var(--project-surface-bg);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.fd .grid { display: grid; gap: 14px; }
+.fd .grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.fd .grid--3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+.fd table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fd th, .fd td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--project-border-color); vertical-align: top; }
+.fd th { font: 500 10px/1.2 var(--project-mono-font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--project-muted-color); }
+.fd tr:last-child td { border-bottom: 0; }
+.fd .table-wrap:focus-visible { outline: 2px solid var(--project-accent-color); outline-offset: 2px; }
+.fd .table-wrap { overflow-x: auto; border: 1px solid var(--project-border-color); border-radius: 12px; background: var(--project-surface-bg); }
+
+.fd .tag {
+  display: inline-block;
+  font: 500 10px/1 var(--project-mono-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--project-border-color);
+  color: var(--project-muted-color);
+}
+.fd .tag--ok { color: var(--project-text-color); border-color: #2e9d57; }
+.fd .tag--warn { color: var(--project-text-color); border-color: #d98a16; }
+
+.fd .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.fd .dot--off { background: transparent; border: 1px solid var(--project-border-color); }
+
+/* Colour swatches */
+.fd .sw { display: flex; flex-direction: column; gap: 6px; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: copy; }
+.fd .sw__chip { height: 46px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--project-text-color) 14%, transparent);
+  background-image: linear-gradient(45deg, #8884 25%, transparent 25%, transparent 75%, #8884 75%), linear-gradient(45deg, #8884 25%, transparent 25%, transparent 75%, #8884 75%);
+  background-size: 10px 10px; background-position: 0 0, 5px 5px; position: relative; overflow: hidden; }
+.fd .sw__chip > i { position: absolute; inset: 0; }
+.fd .sw__name { font: 500 11px/1.2 var(--project-mono-font); }
+.fd .sw__val { font: 400 11px/1.2 var(--project-mono-font); color: var(--project-muted-color); word-break: break-all; }
+.fd .sw__use { font-size: 11px; color: var(--project-muted-color); }
+.fd .sw:focus-visible { outline: 2px solid var(--project-accent-color); outline-offset: 3px; border-radius: 8px; }
+
+/* Icons */
+.fd .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 10px; border-radius: 10px; border: 1px solid var(--project-border-color); background: var(--project-surface-bg); }
+.fd .icon-cell span { font: 400 10px/1.2 var(--project-mono-font); color: var(--project-muted-color); }
+.fd .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+
+/* Layout diagrams */
+.fd .cols { display: grid; gap: 4px; }
+.fd .cols i { display: block; height: 18px; border-radius: 3px; background: color-mix(in srgb, var(--project-accent-color) 55%, transparent); }

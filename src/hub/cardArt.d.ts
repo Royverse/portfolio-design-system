@@ -1,0 +1,15 @@
+export type DrawFn = (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void;
+export function rgba(hex: string, a: number): string;
+export function field(ctx: CanvasRenderingContext2D, w: number, h: number, accent: string, gx?: number, gy?: number): void;
+export const artMotherCity: DrawFn;
+export const artAirCanvas: DrawFn;
+export const artNFA: DrawFn;
+export const artMood: DrawFn;
+export const artAR: DrawFn;
+export const artOS: DrawFn;
+export const artLuminary: DrawFn;
+export const artEcho: DrawFn;
+export const artMilkyway: DrawFn;
+export const artColdWake: DrawFn;
+export const artOvertone: DrawFn;
+export const artAtelier: DrawFn;

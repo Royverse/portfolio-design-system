@@ -1,0 +1,176 @@
+/* Phone menu: the round button and the pill list. Rules copied from portfolio-v1
+   src/Assets/Menu.css (they sit inside @media (max-width: 768px) there) and scoped under
+   .hub-scope. Here they apply at any width so the component can be shown on its own. */
+
+.hub-scope .mobile-hero-info {
+  position: absolute;
+  top: 12vh; 
+  left: 24px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hub-scope .mobile-name {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.hub-scope .mobile-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.hub-scope .fab-main {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 40;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+  outline: none;
+}
+
+.hub-scope .fab-main:active {
+  transform: scale(0.9);
+}
+
+.hub-scope .fab-main.open {
+  transform: rotate(135deg); background: var(--bg); border-color: var(--accent);
+}
+
+.hub-scope .fab-icon-wrap {
+  width: 24px;
+  height: 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hub-scope .fab-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--bg);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hub-scope .fab-main.open .fab-line {
+  background: var(--accent);
+}
+
+.hub-scope .fab-main.open .l1 {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.hub-scope .fab-main.open .l2 {
+  opacity: 0;
+}
+
+.hub-scope .fab-main.open .l3 {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.hub-scope .fab-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(243, 246, 244, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 30;
+}
+
+.hub-scope .fab-pills {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 35;
+  align-items: flex-end;
+}
+
+.hub-scope .fab-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 12px 24px 12px 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+.hub-scope .fab-pill:active {
+  transform: scale(0.95);
+}
+
+.hub-scope .fab-pill:hover {
+  background: var(--accent); 
+  border-color: var(--accent);
+  transform: translateX(-5px);
+}
+
+.hub-scope .fab-pill:hover .pill-txt,
+.hub-scope .fab-pill:hover .pill-bar {
+  color: #fff;
+  background: #fff;
+}
+
+.hub-scope .fab-pill:hover .nav-new {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.hub-scope .pill-bar {
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.hub-scope .pill-txt {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* These buttons clear the default outline; the source gives keyboard users a ring back (Menu.css). */
+.hub-scope .fab-main:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Design-system addition: the source staggers the pills in with framer-motion (opacity plus a short
+   slide). A CSS animation does the same job here. */
+@keyframes fab-pill-in {
+  from { opacity: 0; transform: translate(20px, 10px); }
+}
+.hub-scope .fab-pill--in { animation: fab-pill-in 0.35s cubic-bezier(0.2, 0, 0, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hub-scope .fab-pill--in { animation: none; }
+}
