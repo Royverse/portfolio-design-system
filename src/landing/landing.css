@@ -1,0 +1,229 @@
+/* The landing page. Colours come only from the look's tokens (see src/brand/seasons.ts),
+   which are registered as <color>, so changing the look eases the whole page. */
+
+/* Let the page run edge to edge inside the Docs frame. */
+.sbdocs-wrapper:has(.ds-land) { padding: 0 !important; }
+.sbdocs-content:has(.ds-land) { max-width: none !important; }
+
+.ds-land {
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --sans: 'Epilogue', system-ui, sans-serif;
+  --display: 'Syne', system-ui, sans-serif;
+  --dark: #0c0f17;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  transition: --bg .9s ease, --ink .9s ease, --ink-muted .9s ease, --ink-faint .9s ease, --accent .9s ease,
+    --on-accent .9s ease, --border .9s ease, --rule .9s ease, --soft-a .9s ease, --soft-b .9s ease,
+    --on-soft .9s ease, --panel-a .9s ease, --panel-b .9s ease, --sky-top .9s ease, --sky-mid .9s ease,
+    --sky-low .9s ease, --ground .9s ease, --chip-ink .9s ease;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+.ds-land *, .ds-land *::before, .ds-land *::after { box-sizing: border-box; }
+.ds-land h1, .ds-land h2, .ds-land p, .ds-land ul, .ds-land ol, .ds-land fieldset { margin: 0; padding: 0; }
+.ds-land ul, .ds-land ol { list-style: none; }
+.ds-land fieldset { border: 0; min-width: 0; }
+.ds-land a { color: inherit; }
+.ds-land code { font-family: var(--mono); font-size: .92em; }
+.ds-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ds-land__label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .24em;
+  color: var(--ink-muted);
+  margin-bottom: 12px !important;
+}
+
+/* ── Hero: the season's sky, the mark, the mountain ── */
+.ds-land__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 48px;
+  align-items: center;
+  padding: clamp(40px, 7vw, 88px) clamp(20px, 6vw, 80px) clamp(96px, 11vw, 150px);
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-low));
+  overflow: hidden;
+}
+.ds-land__hero-text { position: relative; z-index: 1; max-width: 620px; }
+.ds-land__title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: .08em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.ds-land__lede { margin-top: 18px !important; font-size: clamp(15px, 1.4vw, 17px); color: var(--ink); max-width: 56ch; }
+.ds-land__note { margin-top: 14px !important; font-size: 13px; color: var(--ink-muted); }
+
+.ds-land__picker { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 30px; }
+.ds-land__picker legend {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: 8px; padding: 0;
+}
+.ds-land__seasons, .ds-land__lights { display: flex; gap: 8px; flex-wrap: wrap; }
+.ds-land__season, .ds-land__light {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 12px;
+  font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: .03em;
+  cursor: pointer;
+  transition: box-shadow .2s ease, border-color .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.ds-land__season { color: #1d2624; border: 1px solid transparent; background-origin: border-box !important; }
+.ds-land__light { color: var(--ink); background: var(--panel); border: 1px solid var(--border); min-width: 72px; }
+.ds-land__season input, .ds-land__light input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ds-land__season.is-on, .ds-land__light.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.ds-land__season:hover, .ds-land__light:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ds-land__season:focus-within, .ds-land__light:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.ds-land__home {
+  position: relative; z-index: 1;
+  display: grid; justify-items: center; gap: 14px;
+  padding: 22px 22px 16px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s ease;
+}
+.ds-land__home canvas { border-radius: 30px; }
+.ds-land__home:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 32px 70px -28px rgba(0, 0, 0, .4); }
+.ds-land__home:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.ds-land__home-cap { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+
+.ds-land__mountain {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: 100%; height: clamp(60px, 9vw, 120px);
+  fill: var(--bg);
+  pointer-events: none;
+}
+
+/* ── Marks: dark, as Experiments is in every look ── */
+.ds-land__marks {
+  background: var(--dark);
+  color: #e8ebf2;
+  padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 80px);
+  --ink-muted: rgba(232, 235, 242, .68);
+}
+.ds-land__marks .ds-land__label { color: rgba(232, 235, 242, .6); }
+.ds-land__section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.ds-land__section-head > div { max-width: 640px; }
+.ds-land h2 {
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(24px, 3vw, 34px); letter-spacing: .04em; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.ds-land__section-head p { font-size: 15px; }
+.ds-land__marks .ds-land__section-head p { color: rgba(232, 235, 242, .72); }
+
+.ds-land__ghost {
+  min-height: 44px; padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid rgba(232, 235, 242, .3);
+  background: transparent; color: #e8ebf2;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.ds-land__ghost:hover { border-color: #e8ebf2; background: rgba(232, 235, 242, .06); }
+.ds-land__ghost:focus-visible { outline: 2px solid #e8ebf2; outline-offset: 3px; }
+
+.ds-land__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  border-top: 1px solid rgba(232, 235, 242, .09); border-left: 1px solid rgba(232, 235, 242, .09);
+}
+.ds-land__tile { background: var(--dark); border-right: 1px solid rgba(232, 235, 242, .09); border-bottom: 1px solid rgba(232, 235, 242, .09); }
+.ds-land__tile-btn {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  width: 100%; height: 100%; padding: 22px 20px 20px;
+  text-align: left; color: inherit;
+  background: transparent; border: 0; cursor: pointer;
+  font: inherit;
+}
+.ds-land__tile-btn canvas { margin-bottom: 14px; border-radius: 15px; transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease; }
+.ds-land__tile-btn::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(110% 70% at 25% 20%, color-mix(in srgb, var(--ring) 16%, transparent), transparent 62%);
+  opacity: 0; transition: opacity .4s ease;
+}
+.ds-land__tile-btn:hover::after, .ds-land__tile-btn:focus-visible::after { opacity: 1; }
+.ds-land__tile-btn:hover canvas, .ds-land__tile-btn:focus-visible canvas { transform: translateY(-2px) scale(1.05); box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--ring) 75%, transparent); }
+.ds-land__tile-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.ds-land__tile-name { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+.ds-land__tile-motif { font-size: 12.5px; line-height: 1.4; color: rgba(232, 235, 242, .66); }
+.ds-land__tile-hex { margin-top: auto; padding-top: 12px; display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; color: rgba(232, 235, 242, .76); }
+.ds-land__tile-hex i { width: 9px; height: 9px; border-radius: 3px; background: var(--ring); }
+.ds-land__foot { margin-top: 22px !important; font-size: 13px; color: rgba(232, 235, 242, .68); max-width: 760px; }
+.ds-land__foot a { color: #e8ebf2; text-underline-offset: 3px; }
+
+/* ── Eight looks ── */
+.ds-land__looks { padding: clamp(48px, 7vw, 88px) clamp(20px, 6vw, 80px) 24px; }
+.ds-land__looks .ds-land__section-head p { color: var(--ink-muted); }
+.ds-land__look-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.ds-land__look {
+  position: relative; width: 100%;
+  display: grid; gap: 8px; padding: 0 0 12px;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+}
+.ds-land__look:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .4); }
+.ds-land__look.is-on { box-shadow: 0 0 0 2px var(--accent); }
+.ds-land__look:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ds-land__look-sky { height: 54px; background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 60%, var(--sky-low)); }
+.ds-land__look-panel {
+  margin: -30px 10px 0; padding: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+}
+.ds-land__look-aa { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--ink); }
+.ds-land__look-chip { font-family: var(--mono); font-size: 9px; padding: 4px 6px; border-radius: 6px; background: var(--accent); color: var(--on-accent); }
+.ds-land__look-name { padding: 0 12px; font-family: var(--display); font-size: 12.5px; font-weight: 600; text-transform: capitalize; }
+.ds-land__look-ratio { padding: 0 12px; margin-top: -6px; font-family: var(--mono); font-size: 10px; color: var(--ink-muted); }
+
+/* ── Contents ── */
+.ds-land__index { padding: 40px clamp(20px, 6vw, 80px) clamp(56px, 8vw, 96px); }
+.ds-land__index ol { border-top: 1px solid var(--rule); counter-reset: ds; }
+.ds-land__index li { border-bottom: 1px solid var(--rule); counter-increment: ds; }
+.ds-land__index a {
+  display: grid; grid-template-columns: 48px 180px minmax(0, 1fr) 24px; align-items: baseline; gap: 12px;
+  padding: 18px 4px; text-decoration: none;
+  transition: background-color .25s ease, padding .35s cubic-bezier(.22, 1, .36, 1);
+}
+.ds-land__index a::before { content: '0' counter(ds); font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+.ds-land__index a::after { content: '→'; color: var(--accent); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.ds-land__index a:hover { background: var(--wash); padding-left: 14px; }
+.ds-land__index a:hover::after { transform: translateX(4px); }
+.ds-land__index a:hover span { color: var(--on-soft); }
+.ds-land__index a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ds-land__index b { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: .02em; }
+.ds-land__index span { color: var(--ink-muted); font-size: 14.5px; }
+
+@media (max-width: 1100px) {
+  .ds-land__look-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .ds-land__hero { grid-template-columns: 1fr; gap: 32px; }
+  .ds-land__home { justify-self: start; }
+  .ds-land__index a { grid-template-columns: 32px minmax(0, 1fr) 20px; }
+  .ds-land__index span { grid-column: 2; }
+  .ds-land__index a::after { grid-row: 1; grid-column: 3; }
+}
+@media (max-width: 520px) {
+  .ds-land__look-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-land__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-land__tile-btn { padding: 18px 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-land, .ds-land * { transition: none !important; }
+}
