@@ -1,0 +1,82 @@
+.ss__choices { margin-top: 28px; }
+.ss__hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; margin-top: 24px; align-items: start; }
+.ss__groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; }
+.ss__group-note { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px !important; line-height: 1.4; }
+.ss__tok { display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 3px 0; font-size: 12px; }
+.ss__tok i { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--border); transition: background-color .9s ease; }
+.ss__tok code { font-size: 11.5px; }
+.ss__tok span { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+
+/* The specimen: a piece of the homepage in one look. */
+.sp {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4 / 3.1; min-height: 300px;
+  border-radius: 22px; border: 1px solid var(--border);
+  background: var(--bg); font-family: 'Syne', sans-serif;
+  transition: --sky-top .9s ease, --sky-mid .9s ease, --sky-low .9s ease, --ground .9s ease, --bg .9s ease, --ink .9s ease,
+    --ink-muted .9s ease, --accent .9s ease, --soft-a .9s ease, --soft-b .9s ease, --panel-a .9s ease, --panel-b .9s ease, --on-accent .9s ease, --on-soft .9s ease;
+}
+.sp__sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-low)); }
+.sp__hill { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34%; fill: var(--ground); opacity: .9; }
+.sp__panel {
+  position: absolute; left: 7%; top: 11%; width: min(64%, 320px);
+  padding: 20px 22px 18px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--border);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .35);
+}
+.sp__sys { font-family: var(--mono); font-size: 8px; letter-spacing: .24em; color: var(--ink-muted); }
+.sp__name { margin-top: 6px !important; font-size: clamp(16px, 2vw, 21px); letter-spacing: .12em; font-weight: 500; color: var(--ink); line-height: 1.05; }
+.sp__title { margin-top: 4px !important; font-family: var(--mono); font-size: 7.5px; letter-spacing: .26em; color: var(--ink-muted); }
+.sp__nav { --row: 30px; position: relative; margin-top: 16px; display: grid; }
+.sp__marker {
+  position: absolute; left: 0; top: 0; width: 3px; height: 16px; border-radius: 2px;
+  margin-top: calc((var(--row) - 16px) / 2); transform: translateY(var(--row));
+  background: linear-gradient(180deg, var(--accent), var(--soft-a));
+}
+.sp__item { height: var(--row); display: flex; align-items: center; gap: 8px; padding-left: 12px; font-size: 12px; letter-spacing: .2em; color: var(--ink-muted); }
+.sp__item.is-picked { color: var(--ink); padding-left: 16px; }
+.sp__item em { font-style: normal; font-family: var(--mono); font-size: 7px; letter-spacing: .16em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; background: var(--wash); color: var(--on-soft); }
+.sp__pill {
+  position: absolute; right: 5%; bottom: 6%;
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
+  border-radius: 99px; background: var(--panel); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink);
+}
+.sp__pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--wash); border: 1px solid var(--accent); }
+.sp__accent {
+  position: absolute; left: 7%; bottom: 7%;
+  padding: 8px 16px; border-radius: 99px; background: var(--accent); color: var(--on-accent);
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+}
+
+.ss__matrix td { padding: 6px; text-align: center; }
+.ss__cell { display: block; width: 100%; min-width: 64px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+
+.ss__blends { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.ss__blends li { display: grid; gap: 8px; padding: 10px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); }
+.ss__wash, .ss__panelblend { display: flex; align-items: flex-end; height: 70px; padding: 8px 10px; border-radius: 10px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
+.ss__wash { background: var(--wash); color: var(--on-soft); }
+.ss__panelblend { background: var(--panel); color: var(--ink); border: 1px solid var(--border); }
+.ss__blends small { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 11.5px; color: var(--ink); text-transform: capitalize; }
+
+.ss__contrast td { padding: 6px 10px; }
+.ss__contrast tbody th span { color: var(--ink-muted); }
+.ss__sample { display: inline-grid; place-items: center; width: 28px; height: 22px; border-radius: 5px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: 11px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25); }
+.ss__ratio { margin-left: 8px; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ss__grade { margin-left: 6px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--ink-muted); }
+.ss__contrast td.is-low .ss__ratio { text-decoration: underline wavy; text-decoration-color: var(--accent); }
+
+.ss__rules { display: grid; gap: 12px; max-width: 80ch; }
+.ss__rules li { padding: 14px 18px; border-left: 3px solid; border-image: linear-gradient(180deg, var(--accent), var(--soft-a)) 1; background: var(--panel); font-size: 14.5px; }
+.ss__rules b { font-family: 'Syne', sans-serif; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .ss__hero { grid-template-columns: 1fr; }
+  .ss__blends { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ss__groups { grid-template-columns: 1fr; }
+  .ss__blends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp { aspect-ratio: auto; min-height: 340px; }
+  .sp__panel { width: 82%; }
+}

@@ -6,6 +6,8 @@ import { PROJECT_LIST, DEFAULT_PROJECT_ID, getProject, getRoles, SYS_UI } from '
 import type { Mode } from '../src/tokens/projects';
 import { STORYBOOK_VIEWPORTS } from '../src/tokens/breakpoints';
 import { contrast } from '../src/tokens/contrast';
+import { LOOKS, SEASON_NOTES } from '../src/brand/seasons';
+import { LookProvider, resolveLook } from '../src/brand/LookContext';
 
 type InputMode = 'mouse' | 'touch' | 'keyboard' | 'gamepad';
 
@@ -25,7 +27,6 @@ function rgba(hex: string, alpha: number): string {
 const preview: Preview = {
   parameters: {
     layout: 'centered',
-    actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
         color: /(background|color|theme|accent)$/i,
@@ -47,9 +48,8 @@ const preview: Preview = {
       storySort: {
         order: [
           'Welcome',
-          'Foundations', ['Colour', 'Typography', 'Iconography', 'Radius & Elevation', 'Layout & Breakpoints', 'Input & Controls'],
-          'Hub',
-          'Concepts',
+          'Foundations', ['Seasons', 'Brand mark', 'Colour', 'Typography', 'Iconography', 'Radius & Elevation', 'Layout & Breakpoints', 'Input & Controls'],
+          'Hub', ['Menu', 'Season picker', 'New tag'],
         ],
       },
     },
@@ -59,9 +59,22 @@ const preview: Preview = {
     projectTheme: DEFAULT_PROJECT_ID,
     colorMode: 'default',
     inputMode: 'auto',
+    look: 'auto',
   },
 
   globalTypes: {
+    look: {
+      name: 'Look',
+      description: "The portfolio's look: one of four seasons, by day or night. Restyles the hub components and the brand pages.",
+      toolbar: {
+        icon: 'sun',
+        items: [
+          { value: 'auto', title: 'Auto', right: 'Cape Town now' },
+          ...LOOKS.map(l => ({ value: l.id, title: `${SEASON_NOTES[l.season].label} ${l.light}` })),
+        ],
+        dynamicTitle: true,
+      },
+    },
     projectTheme: {
       name: 'App',
       description: "Which app's real tokens the stage uses",
@@ -103,6 +116,8 @@ const preview: Preview = {
 
   decorators: [
     (Story, context) => {
+      const look = resolveLook(context.globals.look as string);
+      const bare = !!context.parameters.bare;
       const project = getProject(context.globals.projectTheme);
       const requested = context.globals.colorMode as Mode | 'default';
       const roles = getRoles(project, requested === 'default' ? undefined : requested);
@@ -114,11 +129,14 @@ const preview: Preview = {
 
       // Paint the page behind a centred story the same colour as the stage.
       useEffect(() => {
-        if (!inCanvas) return undefined;
+        if (!inCanvas || bare) return undefined;
         const prev = document.body.style.background;
         document.body.style.background = roles.bg;
         return () => { document.body.style.background = prev; };
-      }, [inCanvas, roles.bg]);
+      }, [inCanvas, bare, roles.bg]);
+
+      // The brand pages paint their own page from the portfolio look.
+      if (bare) return <LookProvider look={look}><Story /></LookProvider>;
 
       // An app's own secondary colour is kept when it reads well on its background. Some do not
       // (Wonderwave's teal is 2.2:1 on its teal), so the stage then falls back to the main text colour at 85%.
@@ -157,7 +175,7 @@ const preview: Preview = {
               {project.name} · {roles.mode}{fellBack ? ' (only mode)' : ''} · {input}
             </span>
           )}
-          <Story />
+          <LookProvider look={look}><Story /></LookProvider>
         </div>
       );
     },

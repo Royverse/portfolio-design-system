@@ -1,0 +1,62 @@
+/* Shared frame for the brand pages (Seasons, Brand mark). Colours come from the
+   portfolio look's tokens, never from a literal, so the toolbar's Look restyles them. */
+.bp {
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --display: 'Syne', system-ui, sans-serif;
+  --sans: 'Epilogue', system-ui, sans-serif;
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 64px) clamp(16px, 5vw, 64px) 80px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition: --bg .9s ease, --ink .9s ease, --ink-muted .9s ease, --accent .9s ease, --border .9s ease, --rule .9s ease,
+    --panel-a .9s ease, --panel-b .9s ease, --soft-a .9s ease, --soft-b .9s ease, --on-soft .9s ease;
+}
+.bp *, .bp *::before, .bp *::after { box-sizing: border-box; }
+.bp h1, .bp h2, .bp h3, .bp p, .bp ul, .bp ol, .bp figure { margin: 0; padding: 0; }
+.bp ul, .bp ol { list-style: none; }
+.bp__inner { max-width: 1120px; margin: 0 auto; }
+.bp__label { font-family: var(--mono); font-size: 10px; letter-spacing: .24em; color: var(--ink-muted); margin-bottom: 10px !important; text-transform: uppercase; }
+.bp h1 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); letter-spacing: .06em; text-transform: uppercase; line-height: 1.05; }
+.bp h2 { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: .03em; margin-top: 64px; margin-bottom: 8px; }
+.bp h3 { font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .03em; margin-bottom: 4px; }
+.bp__lede { margin-top: 14px !important; max-width: 64ch; font-size: 16px; }
+.bp__note { color: var(--ink-muted); font-size: 14px; max-width: 72ch; margin-bottom: 18px !important; }
+.bp code, .bp .mono { font-family: var(--mono); font-size: .9em; }
+.bp__panel { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; }
+.bp__scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+.bp__scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bp table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.bp th, .bp td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.bp thead th { font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); position: sticky; top: 0; background: var(--panel-a); }
+.bp tbody th { font-family: var(--mono); font-weight: 400; color: var(--ink); position: sticky; left: 0; background: var(--panel-a); z-index: 1; }
+.bp tr:last-child > * { border-bottom: 0; }
+
+/* Radio pills (look and project choosers). */
+.bp__choices { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.bp__choices legend { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; padding: 0; }
+.bp__choice {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+  font-family: var(--display); font-size: 12.5px; font-weight: 600; letter-spacing: .02em;
+  cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.bp__choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.bp__choice:hover { border-color: var(--accent); }
+.bp__choice.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash); color: var(--on-soft); }
+.bp__choice:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bp__choice i { width: 12px; height: 12px; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .45); }
+
+.bp__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+}
+.bp__btn:hover { border-color: var(--accent); }
+.bp__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .bp, .bp * { transition: none !important; } }

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "portfolio-v1",
+    "name": "Portfolio",
+    "motif": "home",
+    "ring": null,
+    "url": "https://roymootsana.art/"
+  },
+  {
+    "id": "air-canvas",
+    "name": "Air Canvas AI",
+    "motif": "trail",
+    "ring": "#7F77DD",
+    "url": "https://roymootsana.art/air-canvas/"
+  },
+  {
+    "id": "not-financial-advice",
+    "name": "not financial advice.",
+    "motif": "ticker",
+    "ring": "#10B981",
+    "url": "https://notfinancialadvice.site/"
+  },
+  {
+    "id": "moodSupport",
+    "name": "Mood Support",
+    "motif": "breath",
+    "ring": "#E11D48",
+    "url": "https://roymootsana.art/mood-support/"
+  },
+  {
+    "id": "AR-PORTAL",
+    "name": "AR Portal",
+    "motif": "portal",
+    "ring": "#06B6D4",
+    "url": "https://roymootsana.art/ar-portal/"
+  },
+  {
+    "id": "os-by-midnight",
+    "name": "Midnight OS",
+    "motif": "boot",
+    "ring": "#94A3B8",
+    "url": "https://roymootsana.art/midnight-os/"
+  },
+  {
+    "id": "luminary",
+    "name": "LUMINARY",
+    "motif": "firefly",
+    "ring": "#0D9488",
+    "url": "https://roymootsana.art/luminary/"
+  },
+  {
+    "id": "wand-wave",
+    "name": "Wonderwave",
+    "motif": "wave",
+    "ring": "#2DD4BF",
+    "url": "https://roymootsana.art/wonderwave/"
+  },
+  {
+    "id": "echo",
+    "name": "ECHO",
+    "motif": "echo",
+    "ring": "#A855F7",
+    "url": "https://roymootsana.art/echo/"
+  },
+  {
+    "id": "ideation-canvas",
+    "name": "milkyway.ai",
+    "motif": "stars",
+    "ring": "#3B82F6",
+    "url": "https://roymootsana.art/milkyway/"
+  },
+  {
+    "id": "cold-wake",
+    "name": "Cold Wake",
+    "motif": "frost",
+    "ring": "#38BDF8",
+    "url": "https://roymootsana.art/cold-wake/"
+  },
+  {
+    "id": "piano",
+    "name": "Overtone",
+    "motif": "strings",
+    "ring": "#F59E0B",
+    "url": "https://roymootsana.art/overtone/"
+  },
+  {
+    "id": "roys-atelier-studio",
+    "name": "Roy's Atelier Studio",
+    "motif": "brass",
+    "ring": "#EA580C",
+    "url": "https://roymootsana.art/atelier/"
+  },
+  {
+    "id": "portfolio-design-system",
+    "name": "Design system",
+    "motif": "tokens",
+    "ring": "#A3E635",
+    "url": "https://roymootsana.art/design-system/"
+  },
+  {
+    "id": "cape-town-simulation",
+    "name": "Mother City",
+    "motif": "golden",
+    "ring": "#C98A2B",
+    "url": "https://roymootsana.art/cape-town/"
+  },
+  {
+    "id": "strikelight",
+    "name": "STRIKELIGHT",
+    "motif": "strike",
+    "ring": "#FF4FD8",
+    "url": "https://roymootsana.art/strikelight/"
+  },
+  {
+    "id": "touchline",
+    "name": "TOUCHLINE",
+    "motif": "goal",
+    "ring": "#FACC15",
+    "url": "https://roymootsana.art/touchline/"
+  },
+  {
+    "id": "halftone",
+    "name": "Halftone",
+    "motif": "halftone",
+    "ring": "#FFFFFF",
+    "url": "https://roymootsana.art/halftone/"
+  }
+]

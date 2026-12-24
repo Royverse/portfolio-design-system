@@ -1,43 +1,8 @@
-import { Meta } from '@storybook/blocks';
-import { ProjectTable } from './ProjectTable';
+import { Meta, Unstyled } from '@storybook/blocks';
+import { Landing } from './landing/Landing';
 
 <Meta title="Welcome/Overview" />
 
-# Roy Mootsana's design system
-
-A working record of how the portfolio and its experiments look and behave. Every colour, font and component here is taken from the real code, with the source named, so this page describes the apps as they are.
-
-There is no single ecosystem palette. Each app has its own voice, and most share a few habits: a desktop-or-phone split near 768px, soft layered shadows, nested corners and a reduced-motion rule. The Foundations pages record those habits and where they differ.
-
-## How to use it
-
-Four controls sit in the toolbar above the canvas.
-
-- **App** restyles the stage in a chosen app's real colours and fonts.
-- **Mode** switches light or dark, for the apps that ship both.
-- **Input** switches mouse, touch, keyboard or gamepad. Components change their hover, spotlight and focus behaviour to match.
-- **Viewport** jumps to the widths where the real layouts change: 375, 520, 768, 850, 1100 and 1440.
-
-## What is in it
-
-- **Foundations**: [Colour](?path=/story/foundations-colour--overview), [Typography](?path=/story/foundations-typography--overview), [Iconography](?path=/story/foundations-iconography--overview), [Radius and elevation](?path=/story/foundations-radius-elevation--overview), [Layout and breakpoints](?path=/story/foundations-layout-breakpoints--overview) and [Input and controls](?path=/story/foundations-input-controls--overview).
-- **Hub**: the portfolio's own components, ported from `portfolio-v1` with their real behaviour: the New tag, project card, card grid, menu, phone menu, theme picker and technology tag. The project card, menu, phone menu and theme picker carry interaction tests that run in the Interactions panel.
-- **Concepts**: early sketches that were not extracted from a shipped app. See the note there.
-
-## The apps
-
-<ProjectTable />
-
-## Keeping it true
-
-Each theme in `src/tokens/projects.ts` lists the files and values it was read from. Run:
-
-```bash
-npm run tokens:check
-```
-
-It re-reads those files in the sibling repositories and fails if an app has changed colour or font since. Ported components start with a comment naming the source file they were copied from, and any change from the original is listed there.
-
-## Accessibility
-
-The Accessibility panel (axe) checks contrast, labels and roles on every story. Colour swatches show text-on-background contrast for the apps whose colours are plain hex.
+<Unstyled>
+  <Landing />
+</Unstyled>

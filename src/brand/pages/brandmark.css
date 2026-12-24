@@ -1,0 +1,68 @@
+.bm__anatomy { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 12px; }
+.bm__anatomy svg { width: 100%; height: auto; color: var(--ink-muted); overflow: visible; }
+.bm__grid { color: var(--ink-faint); }
+.bm__guide { stroke: var(--accent); stroke-width: .25; stroke-dasharray: 1 .8; }
+.bm__dim path { stroke: var(--ink-muted); stroke-width: .25; fill: none; }
+.bm__dim text { font-family: var(--mono); font-size: 3.1px; fill: var(--ink-muted); text-anchor: middle; }
+.bm__anatomy figcaption { display: grid; gap: 10px; font-size: 14.5px; }
+.bm__anatomy figcaption b { font-family: var(--display); font-weight: 600; margin-right: 6px; }
+
+.bm__pick { margin: 8px 0 18px; }
+.bm__scrub { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 36px; padding: 28px; align-items: center; }
+.bm__stage {
+  padding: 26px; border-radius: 28px;
+  background: radial-gradient(80% 80% at 50% 40%, color-mix(in srgb, var(--ring) 18%, #0c0f17), #0c0f17 70%);
+}
+.bm__stage canvas { border-radius: 52px; }
+.bm__motif { color: var(--ink-muted); font-size: 14px; margin: 2px 0 22px !important; }
+.bm__timeline { display: grid; gap: 6px; }
+.bm__phases { display: flex; gap: 2px; }
+.bm__phases span { padding: 5px 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-soft); background: var(--wash); border-radius: 6px; overflow: hidden; white-space: nowrap; }
+.bm__phases span + span { background: var(--panel-b); color: var(--ink-muted); border: 1px solid var(--border); }
+.bm__timeline input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0 0; height: 28px; }
+.bm__timeline input[type=range]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.bm__time { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.bm__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+.bm__sizes { display: inline-flex; align-items: flex-end; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #0c0f17; }
+.bm__sizes small { color: rgba(232, 235, 242, .7); font-size: 10px; margin-left: 6px; }
+.bm__sizes canvas:nth-child(1) { border-radius: 4px; }
+.bm__sizes canvas:nth-child(2) { border-radius: 8px; }
+.bm__sizes canvas:nth-child(3) { border-radius: 11px; }
+
+.bm__tabs {
+  display: flex; gap: 0; overflow-x: auto; padding: 8px 8px 0;
+  background: #1b1e26; border-radius: 14px 14px 0 0; border-bottom: 1px solid #2a2e38;
+  scrollbar-width: thin;
+}
+.bm__tab {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  max-width: 170px; padding: 9px 14px 10px;
+  font: 12px/1 system-ui, sans-serif; color: #c9ced8;
+  border-radius: 9px 9px 0 0; white-space: nowrap;
+}
+.bm__tab span { overflow: hidden; text-overflow: ellipsis; }
+.bm__tab:first-child { background: #2a2e38; color: #fff; }
+.bm__tab canvas { border-radius: 4px; flex: none; }
+
+.bm__dist { display: grid; gap: 2px; }
+.bm__dist li { display: grid; grid-template-columns: 36px minmax(150px, 1.2fr) minmax(80px, 2fr) 52px 70px; align-items: center; gap: 12px; padding: 7px 4px; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+.bm__pair { display: inline-flex; }
+.bm__pair i { width: 16px; height: 16px; border-radius: 5px; border: 2px solid var(--bg); box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .45); }
+.bm__pair i + i { margin-left: -6px; }
+.bm__dname span { color: var(--ink-muted); font-size: 12px; margin-left: 4px; }
+.bm__bar { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.bm__bar b { display: block; height: 100%; border-radius: 3px; }
+.bm__dist code { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.bm__hex { color: var(--ink-muted); }
+
+@media (max-width: 900px) {
+  .bm__anatomy, .bm__scrub { grid-template-columns: 1fr; }
+  .bm__stage { justify-self: center; }
+}
+@media (max-width: 520px) {
+  .bm__scrub { padding: 18px; }
+  .bm__stage { padding: 16px; }
+  .bm__stage canvas { width: 200px !important; height: 200px !important; border-radius: 46px; }
+  .bm__dist li { grid-template-columns: 36px minmax(0, 1fr) 52px; }
+  .bm__bar, .bm__hex { display: none; }
+}

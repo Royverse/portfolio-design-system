@@ -8,6 +8,7 @@
     "build": "tsc && vite build",
     "tokens:check": "node --experimental-strip-types --no-warnings scripts/check-token-drift.mjs",
     "typecheck": "tsc --noEmit",
+    "brand:sync": "node scripts/sync-brand.mjs",
     "storybook": "storybook dev -p 6006 --disable-telemetry",
     "build-storybook": "storybook build -o dist --disable-telemetry"
   },

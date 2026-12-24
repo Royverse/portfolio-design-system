@@ -1,0 +1,78 @@
+/* Colour tokens for the eight looks. Text pairs are WCAG AA on --bg and on the
+   sky behind them (checked by scripts/check-contrast.mjs). `--accent` is safe
+   for text; `--on-accent` is the text colour to put on top of it. */
+:root, body.season-autumn.is-day, .season-scene.season-autumn.is-day {
+  --ground: #d9a65c;
+  --sky-top: #f8dcbb; --sky-mid: #fcebd8; --sky-low: #fff8ee;
+  --bg: #fdf8f1; --ink: #2a1d12; --ink-muted: #6a5441; --ink-faint: #cdb999;
+  --accent: #a04010; --on-accent: #fff; --border: #ddcdb2; --rule: #ebe0cd;
+  --soft-a: #ffc48c; --soft-b: #fff3e4; --on-soft: #5c2607; --panel-a: #ffffff; --panel-b: #fff1e0;
+}
+/* Colour here is soft and it blends: never one flat block. `--wash` (the season's colour
+   fading to nearly white) fills whatever is picked, pressed or asks for attention;
+   `--panel` (white with a breath of the season) fills cards, pills and dialogs. */
+body {
+  --wash: linear-gradient(135deg, var(--soft-a), var(--soft-b));
+  --panel: linear-gradient(168deg, var(--panel-a) 20%, var(--panel-b));
+}
+/* The New tag, the scrollbar and small neutral chips. */
+:root { --chip-ink: #2a3b57; --chip-fill: rgba(42, 59, 87, 0.07); --chip-line: rgba(42, 59, 87, 0.32); --aura-glow: 0 0 12px rgba(0, 0, 0, 0.05); }
+body.is-night { --chip-ink: #d9e0ec; --chip-fill: rgba(217, 224, 236, 0.12); --chip-line: rgba(217, 224, 236, 0.36); color-scheme: dark; }
+
+body.season-spring.is-day, .season-scene.season-spring.is-day {
+  --ground: #a9cf95;
+  --sky-top: #cfe3f3; --sky-mid: #f1edf4; --sky-low: #fdebf0;
+  --bg: #fbf9f9; --ink: #1c2620; --ink-muted: #4a5f55; --ink-faint: #b3c8b8;
+  --accent: #a83260; --on-accent: #fff; --border: #ccd9cd; --rule: #e1e8df;
+  --soft-a: #f8b9cd; --soft-b: #fff2f6; --on-soft: #5a1230; --panel-a: #ffffff; --panel-b: #fdeef3;
+}
+body.season-summer.is-day, .season-scene.season-summer.is-day {
+  --ground: #ecd6a4;
+  --sky-top: #b4daf0; --sky-mid: #dcf0f9; --sky-low: #fffaf0;
+  --bg: #f7fbfd; --ink: #10272d; --ink-muted: #3e5a62; --ink-faint: #a9c9cf;
+  --accent: #096072; --on-accent: #fff; --border: #bfd8dc; --rule: #dbe9eb;
+  --soft-a: #9fd7ef; --soft-b: #effaff; --on-soft: #083f52; --panel-a: #ffffff; --panel-b: #e8f5fb;
+}
+body.season-winter.is-day, .season-scene.season-winter.is-day {
+  --ground: #e9f0f7;
+  --sky-top: #c4d9ef; --sky-mid: #e2edf8; --sky-low: #fbfdff;
+  --bg: #f7fafd; --ink: #15202f; --ink-muted: #475a72; --ink-faint: #b4c5d8;
+  --accent: #27599c; --on-accent: #fff; --border: #c6d4e3; --rule: #dee7f0;
+  --soft-a: #abcdf2; --soft-b: #f2f8ff; --on-soft: #153a6b; --panel-a: #ffffff; --panel-b: #e9f2fc;
+}
+body.is-night, .season-scene.is-night {
+  --ink: rgba(255, 255, 255, 0.95); --ink-muted: rgba(255, 255, 255, 0.7); --ink-faint: rgba(255, 255, 255, 0.24);
+  --border: rgba(255, 255, 255, 0.22); --rule: rgba(255, 255, 255, 0.11);
+  --aura-glow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+body.season-spring.is-night, .season-scene.season-spring.is-night {
+  --ground: #1f3448;
+  --sky-top: #12163a; --sky-mid: #242a5c; --sky-low: #474a80;
+  --bg: #171b40; --accent: #f8b0cb; --on-accent: #2a1024;
+  --soft-a: #f3a9c8; --soft-b: #ffe9f1; --on-soft: #4a1230; --panel-a: #282c63; --panel-b: #171b40;
+}
+body.season-summer.is-night, .season-scene.season-summer.is-night {
+  --ground: #4a4a6b;
+  --sky-top: #08132e; --sky-mid: #142b58; --sky-low: #2c4d80;
+  --bg: #0d1c3e; --accent: #6fd8df; --on-accent: #062329;
+  --soft-a: #7fd5e6; --soft-b: #e6fbff; --on-soft: #06343f; --panel-a: #1a3260; --panel-b: #0d1c3e;
+}
+body.season-autumn.is-night, .season-scene.season-autumn.is-night {
+  --ground: #4b2f3c;
+  --sky-top: #150f2c; --sky-mid: #2f2350; --sky-low: #5c4263;
+  --bg: #1d1536; --accent: #f3ae6d; --on-accent: #2b1406;
+  --soft-a: #f5b273; --soft-b: #ffeddb; --on-soft: #4d2206; --panel-a: #33265a; --panel-b: #1d1536;
+}
+body.season-winter.is-night, .season-scene.season-winter.is-night {
+  --ground: #5a6fa5;
+  --sky-top: #070c1b; --sky-mid: #111c3d; --sky-low: #25386a;
+  --bg: #0b1122; --accent: #93cbff; --on-accent: #06182b;
+  --soft-a: #93c6ff; --soft-b: #e9f4ff; --on-soft: #0e2f5a; --panel-a: #18274f; --panel-b: #0b1122;
+}
+/* While the season or the light changes, the colours ease with the scene.
+   ThemeContext registers them as colours, which is what lets them ease. */
+body.is-changing {
+  transition-property: --bg, --ink, --ink-muted, --ink-faint, --accent, --on-accent, --border, --rule, --soft-a, --soft-b, --on-soft, --panel-a, --panel-b, --chip-ink, --chip-fill, --chip-line;
+  transition-duration: 0.9s;
+  transition-timing-function: ease;
+}

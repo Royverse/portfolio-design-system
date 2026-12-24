@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROJECT_LIST } from '../src/tokens/projects.ts';
+import { brandDrift } from './sync-brand.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -24,9 +25,12 @@ let registry = [];
 try { registry = JSON.parse(fs.readFileSync(registryPath, 'utf8')); }
 catch { console.warn(`! No registry at ${registryPath}; using sibling folders only.`); }
 
+// Sibling folders are matched without regard to case (moodSupport may be cloned as moodsupport).
+const siblings = fs.existsSync(path.resolve(root, '..')) ? fs.readdirSync(path.resolve(root, '..')) : [];
 const repoDir = id => {
   const entry = registry.find(p => p.id === id);
-  const candidates = [entry && entry.localPath, path.resolve(root, '..', id)].filter(Boolean);
+  const sibling = siblings.find(n => n.toLowerCase() === id.toLowerCase());
+  const candidates = [entry && entry.localPath, sibling && path.resolve(root, '..', sibling)].filter(Boolean);
   return candidates.find(p => fs.existsSync(p)) || null;
 };
 
@@ -76,6 +80,12 @@ for (const project of PROJECT_LIST) {
     }
   }
 }
+
+// The brand files (seasons, signature, favicon engines, ring colours) are copied whole.
+const brand = brandDrift();
+if (brand.missing) { lines.push('SKIP  brand: portfolio-v1 not found'); }
+else for (const b of brand.stale) { drift++; lines.push(`DRIFT brand ${b.name}: differs from portfolio-v1 (npm run brand:sync)`); }
+if (!brand.missing) ok += 5 - brand.stale.length;
 
 for (const l of lines) console.log(l);
 console.log(`\n${ok} match, ${drift} drifted, ${skipped} skipped across ${PROJECT_LIST.length} projects.`);
